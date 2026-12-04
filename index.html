@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fishing or Phishing? — Aurora Cyber Awareness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --aurora-1: #00f5a0;
+      --aurora-2: #00d9f5;
+      --aurora-3: #8b5cf6;
+      --aurora-4: #ec4899;
+      --ink-primary: #f8fafc;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --surface-card: rgba(7, 24, 38, 0.76);
+      --surface-inset: rgba(4, 17, 29, 0.92);
+      --surface-border: rgba(148, 163, 184, 0.18);
+    }
+
+    body.light-mode,
+    html:not(.dark) body {
+      --ink-primary: #0b192c;
+      --ink-secondary: #243b53;
+      --ink-muted: #3f5975;
+      --surface-card: rgba(255, 255, 255, 0.92);
+      --surface-inset: #f0f9ff;
+      --surface-border: rgba(15, 118, 110, 0.22);
+    }
+
+    /* Deep Night & Aurora Borealis Background */
+    .aurora-sky {
+      background:
+        radial-gradient(ellipse 120% 80% at 15% 10%, rgba(16, 185, 129, 0.24), transparent 58%),
+        radial-gradient(ellipse 110% 75% at 85% 18%, rgba(139, 92, 246, 0.26), transparent 60%),
+        radial-gradient(ellipse 130% 85% at 50% 45%, rgba(6, 182, 212, 0.16), transparent 68%),
+        linear-gradient(160deg, #03151f 0%, #051c2e 45%, #110d29 100%);
+      color: var(--ink-primary);
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    body.light-mode.aurora-sky,
+    html:not(.dark) .aurora-sky {
+      background:
+        radial-gradient(ellipse 120% 78% at 14% 12%, rgba(20, 184, 166, 0.2), transparent 58%),
+        radial-gradient(ellipse 115% 75% at 86% 16%, rgba(124, 58, 237, 0.16), transparent 60%),
+        radial-gradient(ellipse 125% 85% at 50% 50%, rgba(14, 165, 233, 0.14), transparent 68%),
+        linear-gradient(160deg, #e6faf5 0%, #eaf5ff 48%, #f2ecff 100%);
+      color: #0b192c;
+    }
+
+    .aurora-ribbon {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(52px);
+      opacity: 0.56;
+      mix-blend-mode: screen;
+      will-change: transform, opacity;
+      animation: auroraDrift 16s ease-in-out infinite alternate;
+    }
+
+    body.light-mode .aurora-ribbon,
+    html:not(.dark) .aurora-ribbon {
+      mix-blend-mode: normal;
+      opacity: 0.28;
+    }
+
+    .aurora-ribbon-1 {
+      width: 68vw;
+      height: 220px;
+      top: -45px;
+      left: -8vw;
+      background: linear-gradient(90deg, rgba(0, 245, 160, 0.72), rgba(0, 217, 245, 0.52), rgba(139, 92, 246, 0.22));
+      transform: rotate(-8deg);
+      animation-duration: 15s;
+    }
+
+    .aurora-ribbon-2 {
+      width: 74vw;
+      height: 250px;
+      top: 105px;
+      right: -12vw;
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0.32), rgba(139, 92, 246, 0.65), rgba(236, 72, 153, 0.48));
+      transform: rotate(7deg);
+      animation-duration: 19s;
+      animation-delay: -4s;
+    }
+
+    .aurora-ribbon-3 {
+      width: 82vw;
+      height: 210px;
+      bottom: 8%;
+      left: 6vw;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.42), rgba(34, 211, 238, 0.52), rgba(168, 85, 247, 0.36));
+      transform: rotate(-4deg);
+      animation-duration: 22s;
+      animation-delay: -8s;
+    }
+
+    /* Vertical Shimmering Aurora Borealis Curtains */
+    .aurora-curtain {
+      position: absolute;
+      inset: -12% -5% 15% -5%;
+      background:
+        repeating-linear-gradient(
+          94deg,
+          rgba(0, 245, 160, 0.0) 0px,
+          rgba(0, 245, 160, 0.14) 26px,
+          rgba(0, 217, 245, 0.18) 54px,
+          rgba(139, 92, 246, 0.15) 88px,
+          rgba(0, 245, 160, 0.0) 128px
+        );
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.65) 48%, transparent 88%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.65) 48%, transparent 88%);
+      filter: blur(18px);
+      mix-blend-mode: screen;
+      opacity: 0.62;
+      will-change: transform, opacity;
+      animation: auroraCurtainWave 14s ease-in-out infinite alternate;
+    }
+
+    body.light-mode .aurora-curtain,
+    html:not(.dark) .aurora-curtain {
+      mix-blend-mode: normal;
+      opacity: 0.2;
+    }
+
+    @keyframes auroraDrift {
+      0% {
+        transform: translate3d(-2%, -1.5%, 0) rotate(-6deg) scale(1);
+      }
+      50% {
+        transform: translate3d(2.5%, 2%, 0) rotate(-2deg) scale(1.06);
+      }
+      100% {
+        transform: translate3d(-1.5%, 1.5%, 0) rotate(-8deg) scale(0.98);
+      }
+    }
+
+    @keyframes auroraCurtainWave {
+      0% {
+        transform: translate3d(-3%, 0, 0) skewX(-5deg) scaleY(1);
+        opacity: 0.52;
+      }
+      50% {
+        transform: translate3d(2%, -1.5%, 0) skewX(3deg) scaleY(1.08);
+        opacity: 0.72;
+      }
+      100% {
+        transform: translate3d(4%, 1%, 0) skewX(-2deg) scaleY(0.96);
+        opacity: 0.58;
+      }
+    }
+
+    /* Twinkling & Drifting Stars */
+    .star-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+      will-change: transform, opacity;
+      animation:
+        twinkle var(--dur, 3.5s) ease-in-out infinite,
+        starDrift var(--drift-dur, 18s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s), var(--drift-delay, 0s);
+    }
+
+    body.light-mode .star-dot,
+    html:not(.dark) .star-dot {
+      background: #0f766e !important;
+      box-shadow: 0 0 6px rgba(15, 118, 110, 0.45) !important;
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: var(--min-op, 0.25);
+      }
+      50% {
+        opacity: var(--max-op, 0.95);
+      }
+    }
+
+    @keyframes starDrift {
+      0% {
+        translate: var(--drift-x-start, -10px) var(--drift-y-start, -8px);
+      }
+      50% {
+        translate: var(--drift-x-mid, 12px) var(--drift-y-mid, 10px);
+      }
+      100% {
+        translate: var(--drift-x-end, -8px) var(--drift-y-end, 14px);
+      }
+    }
+
+    /* Background Shooting Stars (Angled Downward Toward the Bottom) */
+    .shooting-star {
+      position: absolute;
+      width: 170px;
+      height: 2.5px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(110, 231, 183, 0.75), rgba(255, 255, 255, 1));
+      border-radius: 9999px;
+      filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.95));
+      opacity: 0;
+      transform: rotate(52deg);
+      transform-origin: right center;
+      animation: shootStar var(--shoot-dur, 5.5s) linear infinite;
+      animation-delay: var(--shoot-delay, 0s);
+    }
+
+    body.light-mode .shooting-star,
+    html:not(.dark) .shooting-star {
+      background: linear-gradient(90deg, rgba(15, 118, 110, 0), rgba(14, 165, 233, 0.5), rgba(13, 148, 136, 0.85), #0f766e);
+      filter: drop-shadow(0 0 5px rgba(15, 118, 110, 0.45));
+    }
+
+    .shooting-star.user-launched {
+      position: fixed;
+      width: 210px;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0), rgba(34, 211, 238, 0.8), rgba(110, 231, 183, 0.95), #ffffff);
+      filter: drop-shadow(0 0 12px rgba(52, 211, 153, 1)) drop-shadow(0 0 22px rgba(34, 211, 238, 0.8));
+      animation: shootStarOnce 1.05s cubic-bezier(0.18, 0.82, 0.35, 1) forwards;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .shooting-star::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: -2px;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 12px #ffffff, 0 0 24px #34d399;
+    }
+
+    body.light-mode .shooting-star::after,
+    html:not(.dark) .shooting-star::after {
+      background: #0f766e;
+      box-shadow: 0 0 8px rgba(15, 118, 110, 0.7);
+    }
+
+    @keyframes shootStar {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(52deg) scale(0.75);
+      }
+      8% {
+        opacity: 1;
+      }
+      24% {
+        opacity: 0;
+        transform: translate3d(240px, 340px, 0) rotate(52deg) scale(1.05);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(240px, 340px, 0) rotate(52deg) scale(1.05);
+      }
+    }
+
+    @keyframes shootStarOnce {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(52deg) scale(0.7);
+      }
+      14% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(290px, 410px, 0) rotate(52deg) scale(1.12);
+      }
+    }
+
+    /* Tap / Click Constellation Ripple */
+    .star-ripple {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      margin-left: -9px;
+      margin-top: -9px;
+      border-radius: 9999px;
+      border: 2px solid rgba(110, 231, 183, 0.9);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.75), inset 0 0 10px rgba(110, 231, 183, 0.5);
+      pointer-events: none;
+      z-index: 5;
+      animation: rippleExpand 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes rippleExpand {
+      0% {
+        opacity: 0.95;
+        transform: scale(0.35);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(5.5);
+      }
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      background: var(--surface-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--surface-border);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease;
+    }
+
+    body.light-mode .glass-card,
+    html:not(.dark) .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      box-shadow: 0 14px 34px -14px rgba(11, 25, 44, 0.14);
+      color: #0b192c;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    body.light-mode .glass-card:hover,
+    html:not(.dark) .glass-card:hover {
+      border-color: rgba(15, 118, 110, 0.48);
+    }
+
+    /* High-Contrast Light Mode Text & Surface Overrides */
+    body.light-mode header,
+    html:not(.dark) header {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border-bottom-color: rgba(15, 23, 42, 0.12) !important;
+    }
+
+    body.light-mode header .text-white,
+    html:not(.dark) header .text-white {
+      color: #0b192c !important;
+    }
+
+    body.light-mode header .text-emerald-300,
+    html:not(.dark) header .text-emerald-300 {
+      color: #0f766e !important;
+    }
+
+    body.light-mode header .nav-link:not(.bg-gradient-to-r),
+    html:not(.dark) header .nav-link:not(.bg-gradient-to-r) {
+      color: #1e293b !important;
+    }
+
+    body.light-mode header .nav-link:not(.bg-gradient-to-r):hover,
+    html:not(.dark) header .nav-link:not(.bg-gradient-to-r):hover {
+      background: rgba(15, 118, 110, 0.1) !important;
+      color: #0b192c !important;
+    }
+
+    body.light-mode #mobile-menu,
+    html:not(.dark) #mobile-menu {
+      background: rgba(255, 255, 255, 0.97) !important;
+      border-top-color: rgba(15, 23, 42, 0.12) !important;
+    }
+
+    body.light-mode main .text-white,
+    html:not(.dark) main .text-white {
+      color: #0b192c !important;
+    }
+
+    body.light-mode main .text-slate-100,
+    body.light-mode main .text-slate-200,
+    body.light-mode main .text-slate-200\/90,
+    body.light-mode main .text-slate-200\/85,
+    html:not(.dark) main .text-slate-100,
+    html:not(.dark) main .text-slate-200,
+    html:not(.dark) main .text-slate-200\/90,
+    html:not(.dark) main .text-slate-200\/85 {
+      color: #1e293b !important;
+    }
+
+    body.light-mode main .text-slate-300,
+    body.light-mode main .text-slate-400,
+    html:not(.dark) main .text-slate-300,
+    html:not(.dark) main .text-slate-400 {
+      color: #334155 !important;
+    }
+
+    body.light-mode main .text-emerald-300,
+    body.light-mode main .text-emerald-400,
+    body.light-mode main .text-emerald-200,
+    html:not(.dark) main .text-emerald-300,
+    html:not(.dark) main .text-emerald-400,
+    html:not(.dark) main .text-emerald-200 {
+      color: #0f766e !important;
+    }
+
+    body.light-mode main .text-cyan-300,
+    body.light-mode main .text-cyan-200,
+    body.light-mode main .text-sky-300,
+    html:not(.dark) main .text-cyan-300,
+    html:not(.dark) main .text-cyan-200,
+    html:not(.dark) main .text-sky-300 {
+      color: #0369a1 !important;
+    }
+
+    body.light-mode main .text-purple-300,
+    body.light-mode main .text-purple-200,
+    html:not(.dark) main .text-purple-300,
+    html:not(.dark) main .text-purple-200 {
+      color: #5b21b6 !important;
+    }
+
+    body.light-mode main .text-amber-300,
+    body.light-mode main .text-amber-200,
+    body.light-mode main .text-amber-400,
+    html:not(.dark) main .text-amber-300,
+    html:not(.dark) main .text-amber-200,
+    html:not(.dark) main .text-amber-400 {
+      color: #9a3412 !important;
+    }
+
+    body.light-mode main .text-rose-300,
+    body.light-mode main .text-rose-400,
+    html:not(.dark) main .text-rose-300,
+    html:not(.dark) main .text-rose-400 {
+      color: #be123c !important;
+    }
+
+    body.light-mode main .bg-\[\#04111c\]\/90,
+    body.light-mode main .bg-\[\#051522\]\/85,
+    body.light-mode main .bg-\[\#051522\]\/90,
+    body.light-mode main .bg-\[\#091927\],
+    body.light-mode main .bg-\[\#04111d\]\/90,
+    body.light-mode main .bg-\[\#071c2b\]\/90,
+    body.light-mode main .bg-black\/35,
+    html:not(.dark) main .bg-\[\#04111c\]\/90,
+    html:not(.dark) main .bg-\[\#051522\]\/85,
+    html:not(.dark) main .bg-\[\#051522\]\/90,
+    html:not(.dark) main .bg-\[\#091927\],
+    html:not(.dark) main .bg-\[\#04111d\]\/90,
+    html:not(.dark) main .bg-\[\#071c2b\]\/90,
+    html:not(.dark) main .bg-black\/35 {
+      background-color: rgba(240, 249, 255, 0.92) !important;
+      border-color: rgba(15, 118, 110, 0.2) !important;
+      color: #0b192c !important;
+    }
+
+    body.light-mode main input,
+    body.light-mode main textarea,
+    body.light-mode main select,
+    body.light-mode #scanner-modal input,
+    body.light-mode #scanner-modal textarea,
+    body.light-mode #chat-popover input,
+    html:not(.dark) main input,
+    html:not(.dark) main textarea,
+    html:not(.dark) main select {
+      background-color: #ffffff !important;
+      color: #0b192c !important;
+      border-color: rgba(15, 23, 42, 0.2) !important;
+    }
+
+    body.light-mode main .bg-amber-950\/80,
+    html:not(.dark) main .bg-amber-950\/80 {
+      background-color: #ffedd5 !important;
+      color: #7c2d12 !important;
+      border-color: #fb923c !important;
+    }
+
+    body.light-mode main .bg-emerald-950\/80,
+    html:not(.dark) main .bg-emerald-950\/80 {
+      background-color: #d1fae5 !important;
+      color: #064e3b !important;
+      border-color: #34d399 !important;
+    }
+
+    body.light-mode main .bg-white\/10,
+    html:not(.dark) main .bg-white\/10 {
+      background-color: rgba(15, 118, 110, 0.1) !important;
+      color: #0b192c !important;
+      border-color: rgba(15, 118, 110, 0.2) !important;
+    }
+
+    body.light-mode footer,
+    html:not(.dark) footer {
+      background: rgba(255, 255, 255, 0.92) !important;
+      border-top-color: rgba(15, 23, 42, 0.14) !important;
+      color: #1e293b !important;
+    }
+
+    body.light-mode footer .text-white,
+    html:not(.dark) footer .text-white {
+      color: #0b192c !important;
+    }
+
+    body.light-mode footer .text-slate-300,
+    body.light-mode footer .text-slate-400,
+    html:not(.dark) footer .text-slate-300,
+    html:not(.dark) footer .text-slate-400 {
+      color: #334155 !important;
+    }
+
+    body.light-mode footer .text-emerald-300,
+    html:not(.dark) footer .text-emerald-300 {
+      color: #0f766e !important;
+    }
+
+    body.light-mode #scanner-modal .glass-card,
+    body.light-mode #chat-popover,
+    html:not(.dark) #scanner-modal .glass-card,
+    html:not(.dark) #chat-popover {
+      background: rgba(255, 255, 255, 0.97) !important;
+      color: #0b192c !important;
+    }
+
+    body.light-mode #scanner-modal .text-white,
+    body.light-mode #chat-popover .text-white,
+    html:not(.dark) #scanner-modal .text-white,
+    html:not(.dark) #chat-popover .text-white {
+      color: #0b192c !important;
+    }
+
+    body.light-mode #scanner-modal .text-slate-300,
+    body.light-mode #scanner-modal .text-slate-200,
+    body.light-mode #chat-popover .text-slate-100,
+    html:not(.dark) #scanner-modal .text-slate-300,
+    html:not(.dark) #chat-popover .text-slate-100 {
+      color: #1e293b !important;
+    }
+
+    .aurora-btn {
+      background: linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
+      color: #04131c !important;
+      font-weight: 700;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .aurora-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 32px rgba(6, 182, 212, 0.52);
+      filter: brightness(1.05);
+    }
+
+    .aurora-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Bobber Gentle Float */
+    @keyframes bobFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .bob-float {
+      animation: bobFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(4, 19, 28, 0.6);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(52, 211, 153, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(52, 211, 153, 0.6);
+    }
+  </style>
+</head>
+<body class="aurora-sky text-slate-100 dark:text-slate-100 light:text-slate-900 min-h-screen flex flex-col relative selection:bg-emerald-400/30 selection:text-emerald-200">
+
+  <!-- Magical Aurora Borealis, Twinkling Stars & Shooting Stars Layer -->
+  <div id="cosmic-bg" class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div class="aurora-ribbon aurora-ribbon-1"></div>
+    <div class="aurora-ribbon aurora-ribbon-2"></div>
+    <div class="aurora-ribbon aurora-ribbon-3"></div>
+    <div class="aurora-curtain"></div>
+    <div id="stars-container" class="absolute inset-0"></div>
+    <div id="shooting-stars-container" class="absolute inset-0"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#04131c]/80 dark:bg-[#04131c]/80 border-b border-white/10 transition-colors duration-300" id="main-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <!-- Brand Mark -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400/20 via-cyan-400/20 to-purple-500/20 border border-emerald-400/40 flex items-center justify-center shadow-lg shadow-emerald-500/10 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3l7 3v6c0 5-3.2 8.2-7 9-3.8-.8-7-4-7-9V6l7-3z" />
+            <path d="M8.5 12.5c1.8-2 4.7-2 6.5 0-1.8 2-4.7 2-6.5 0z" />
+            <circle cx="13.5" cy="12.2" r="0.7" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-display font-bold text-base sm:text-lg tracking-tight leading-tight text-white">
+            Fishing or Phishing?
+          </div>
+          <div class="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-emerald-300">
+            AURORA CYBER AWARENESS
+          </div>
+        </div>
+      </button>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Primary Navigation">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all">Home</button>
+        <button data-nav="about" onclick="navigateTo('about')" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all">About</button>
+        <button data-nav="guide" onclick="navigateTo('guide')" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all">Guide</button>
+        <button data-nav="community" onclick="navigateTo('community')" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all">Community</button>
+        <button data-nav="contact" onclick="navigateTo('contact')" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all">Contact</button>
+      </nav>
+
+      <!-- Right Controls: Theme Toggle + Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button
+          id="theme-toggle"
+          onclick="toggleTheme()"
+          aria-label="Toggle Light and Dark Mode"
+          title="Toggle Aurora Dark / Daylight Mode"
+          class="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 flex items-center justify-center text-emerald-200 transition-all"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sun-icon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moon-icon" class="w-5 h-5 block dark:hidden text-slate-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          aria-label="Toggle Navigation Menu"
+          class="md:hidden w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 flex items-center justify-center text-white transition-all"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 pt-2 border-t border-white/10 bg-[#04131c]/95">
+      <div class="flex flex-col gap-1.5">
+        <button data-nav="home" onclick="navigateTo('home'); toggleMobileMenu(false);" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium">Home</button>
+        <button data-nav="about" onclick="navigateTo('about'); toggleMobileMenu(false);" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium">About</button>
+        <button data-nav="guide" onclick="navigateTo('guide'); toggleMobileMenu(false);" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium">Guide</button>
+        <button data-nav="community" onclick="navigateTo('community'); toggleMobileMenu(false);" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium">Community</button>
+        <button data-nav="contact" onclick="navigateTo('contact'); toggleMobileMenu(false);" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium">Contact</button>
+      </div>
+    </div>
+
+    <!-- Clean Glowing Aurora Hairline Border (No Header Shooting Star) -->
+    <div class="h-[2px] w-full bg-gradient-to-r from-emerald-400/50 via-cyan-400/75 to-purple-500/55 shadow-[0_0_12px_rgba(52,211,153,0.4)]" aria-hidden="true"></div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-28">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="page-view space-y-20">
+      <!-- Hero Split Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left Hero Column (No "Start the Guide" button here per request) -->
+        <div class="lg:col-span-6 space-y-6">
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.55rem] font-extrabold tracking-tight leading-[1.06] text-white">
+            Fishing or Phishing?
+          </h1>
+
+          <p class="font-display text-xl sm:text-2xl lg:text-[1.6rem] font-bold leading-snug tracking-tight bg-gradient-to-r from-emerald-300 via-cyan-300 to-purple-300 bg-clip-text text-transparent">
+            Human Awareness in an Era of Artificial Intelligence
+          </p>
+
+          <p class="text-base sm:text-[17px] leading-[1.72] text-slate-200/90 max-w-xl">
+            Just as an angler disguises a sharp hook with tempting bait, cybercriminals use artificial intelligence to craft convincing fake messages. Explore how phishing works, how AI changes the lure, and how to shield yourself from taking the bait.
+          </p>
+
+          <!-- Only "Scan a Message with AI" on the left hero area -->
+          <div class="pt-1 flex flex-wrap items-center gap-4">
+            <button
+              onclick="openScannerModal()"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#072133] to-[#0b1c36] hover:from-[#0a2c44] hover:to-[#112647] border border-cyan-400/40 text-cyan-200 font-semibold text-sm sm:text-[15px] shadow-[0_10px_28px_-8px_rgba(6,182,212,0.35)] transition-all hover:-translate-y-0.5"
+            >
+              <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+              <span>Scan a Message with AI</span>
+            </button>
+          </div>
+
+          <!-- Key Stat Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-400/70 to-transparent"></div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-300">1 in 3</span>
+              </div>
+              <p class="text-sm text-slate-200/85 leading-relaxed">
+                people can be tricked by a convincing fake message when urgency or authority is used.
+              </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-400/70 to-purple-400/50"></div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-cyan-300">AI</span>
+              </div>
+              <p class="text-sm text-slate-200/85 leading-relaxed">
+                makes voices, texts, and emails more fluent, personalized, and harder to spot.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: "Spot the Bait" Interactive Widget + "Start the Guide" on the Right Side -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="glass-card rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300 font-display font-bold text-lg">
+                  J
+                </div>
+                <div>
+                  <h2 class="text-xl sm:text-2xl font-bold text-white leading-tight">Spot the Bait</h2>
+                  <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-cyan-300">
+                    SONAR LURE DETECTOR v2.6
+                  </p>
+                </div>
+              </div>
+              <span id="bait-sample-badge" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-slate-100 border border-white/15 shrink-0">
+                Sample 1 of 5
+              </span>
+            </div>
+
+            <p class="text-sm text-slate-300 mb-5">
+              Inspect the hook before you bite &mdash; test your instincts or reveal the hidden trap.
+            </p>
+
+            <!-- Scenario Card -->
+            <div class="rounded-2xl bg-[#04111c]/90 border border-white/10 p-4 sm:p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2">
+                  <span id="bait-channel-tag" class="px-2.5 py-1 rounded-md font-bold tracking-wider uppercase bg-sky-500/20 text-sky-300 border border-sky-400/30">
+                    EMAIL
+                  </span>
+                  <span id="bait-lure-tag" class="px-2.5 py-1 rounded-md font-semibold bg-purple-500/15 text-purple-300 border border-purple-400/25">
+                    Lure: Domain Spoof &bull; Urgency
+                  </span>
+                </div>
+                <span id="bait-sender-text" class="font-mono text-amber-300 break-all">
+                  From: support@paypa1-security.com
+                </span>
+              </div>
+
+              <!-- Angled Hook & Sonar Strip -->
+              <div class="flex items-center justify-between gap-3 rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-[11px] text-slate-300">
+                <span class="inline-flex items-center gap-1.5 font-medium">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                  <span>Sonar Inspection: Sender Domain &bull; Tone &bull; Link Intent</span>
+                </span>
+                <span id="bait-cue-pill" class="font-mono font-semibold text-emerald-300 shrink-0">[1] vs [l]</span>
+              </div>
+
+              <p id="bait-message-text" class="text-base sm:text-lg font-medium text-white leading-relaxed">
+                "Your account will be suspended in 24 hours. Click here immediately to verify your password."
+              </p>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button
+                    onclick="guessBait('phishing')"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-950/80 hover:bg-amber-900/90 text-amber-200 border border-amber-500/40 transition-all"
+                  >
+                    <span>&#x1FA9D;</span>
+                    <span>PHISHING HOOK</span>
+                  </button>
+
+                  <button
+                    onclick="guessBait('safe')"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-950/80 hover:bg-emerald-900/90 text-emerald-200 border border-emerald-500/40 transition-all"
+                  >
+                    <span>&#x1F41F;</span>
+                    <span>SAFE WATERS</span>
+                  </button>
+                </div>
+
+                <button
+                  onclick="nextBaitSample()"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/15 text-white border border-white/15 transition-all"
+                >
+                  <span>Next Cast</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+
+              <!-- Feedback / Explanation Box -->
+              <div id="bait-feedback-banner" class="hidden rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium border"></div>
+
+              <div class="rounded-xl bg-[#091927] border border-white/10 p-3.5 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span id="bait-verdict-badge" class="px-2 py-0.5 rounded text-[11px] font-extrabold uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                      PHISHING EMAIL
+                    </span>
+                    <span class="text-xs sm:text-sm font-bold text-amber-300">Why it's fake:</span>
+                  </div>
+                  <span id="bait-score-text" class="text-xs text-slate-400">Score: 0/0</span>
+                </div>
+                <p id="bait-explanation-text" class="text-xs sm:text-sm text-slate-200/90 leading-relaxed">
+                  Look closely at the domain: "paypa1-security.com" uses the number "1" instead of the letter "l", and uses a 24-hour panic deadline to steal your password.
+                </p>
+              </div>
+            </div>
+
+            <!-- "Start the Guide" Placed on the Right Side -->
+            <div class="mt-5 pt-4 border-t border-white/10 text-center space-y-3">
+              <p class="text-xs sm:text-sm text-slate-300">
+                Can you tell real waters from a digital hook?
+              </p>
+              <button
+                onclick="navigateTo('guide')"
+                class="w-full py-3.5 px-6 rounded-2xl aurora-btn text-sm sm:text-base tracking-wide"
+              >
+                Start the Guide
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Beneath the Aurora Surface — The Bait & The Shield -->
+      <section class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-5">
+            <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight text-white">
+              Beneath the Aurora Surface:<br />
+              <span class="bg-gradient-to-r from-emerald-300 via-cyan-300 to-purple-400 bg-clip-text text-transparent">
+                The Bait &amp; The Shield
+              </span>
+            </h2>
+
+            <p class="text-sm sm:text-base text-slate-200/85 leading-relaxed">
+              On the surface, a phishing message looks harmless &mdash; like a glowing bobber floating under the northern lights. Below the waterline hides a barbed <span class="font-mono font-semibold text-amber-300">@-hook</span> designed to snag passwords and OTPs.
+            </p>
+
+            <div class="space-y-3">
+              <div class="rounded-2xl bg-[#051522]/85 border border-white/10 p-4 flex items-start gap-3">
+                <span class="w-3 h-3 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+                <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed">
+                  <strong class="text-white font-semibold">The Lure (@ Hook):</strong> AI-crafted fake email, SMS, or cloned voice note.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-[#051522]/85 border border-white/10 p-4 flex items-start gap-3">
+                <span class="w-3 h-3 rounded-full bg-cyan-400 mt-1.5 shrink-0"></span>
+                <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed">
+                  <strong class="text-white font-semibold">Cyber-Fish (Users):</strong> Everyday people browsing, studying, and banking online.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-[#051522]/85 border border-white/10 p-4 flex items-start gap-3">
+                <span class="w-3 h-3 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
+                <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed">
+                  <strong class="text-white font-semibold">Aurora Shield Net:</strong> Awareness, 2FA, and URL inspection blocking the hook.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Underwater & Aurora Illustration -->
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#04111d] shadow-2xl">
+              <svg viewBox="0 0 760 400" class="w-full h-auto block" role="img" aria-label="Aurora borealis above water with a bobber, phishing hook, shield net, and safe fish below">
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#051c29" />
+                    <stop offset="55%" stop-color="#081a33" />
+                    <stop offset="100%" stop-color="#14102e" />
+                  </linearGradient>
+                  <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#041b2c" />
+                    <stop offset="100%" stop-color="#020c16" />
+                  </linearGradient>
+                  <linearGradient id="auroraBand" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.55" />
+                    <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#a855f7" stop-opacity="0.45" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Sky & Water -->
+                <rect width="760" height="175" fill="url(#skyGrad)" />
+                <rect y="175" width="760" height="225" fill="url(#waterGrad)" />
+
+                <!-- Aurora Ribbons in Illustration -->
+                <path d="M50 75 Q 230 20, 420 70 T 720 45 L 720 115 Q 520 135, 340 95 T 50 120 Z" fill="url(#auroraBand)" opacity="0.65" />
+                <path d="M20 95 Q 210 52, 395 92 T 740 72" fill="none" stroke="#34d399" stroke-width="2" opacity="0.55" />
+                <path d="M40 122 Q 250 85, 455 118 T 730 98" fill="none" stroke="#c084fc" stroke-width="1.8" opacity="0.45" />
+
+                <!-- Tiny Stars -->
+                <circle cx="95" cy="36" r="1.5" fill="#fff" opacity="0.8" />
+                <circle cx="210" cy="52" r="2" fill="#6ee7b7" opacity="0.85" />
+                <circle cx="360" cy="28" r="1.5" fill="#fff" opacity="0.7" />
+                <circle cx="580" cy="38" r="2" fill="#c4b5fd" opacity="0.85" />
+                <circle cx="675" cy="64" r="1.5" fill="#fff" opacity="0.75" />
+
+                <!-- Waterline Wave & Signal Ripples -->
+                <path d="M0 175 Q 190 165, 380 175 T 760 175" fill="none" stroke="#22d3ee" stroke-width="2.5" opacity="0.8" />
+                <path d="M30 202 Q 190 194, 350 202" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.35" />
+                <path d="M420 198 Q 580 190, 730 198" fill="none" stroke="#34d399" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.35" />
+
+                <!-- Fishing Line & Bobber -->
+                <line x1="255" y1="115" x2="255" y2="215" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3" />
+                <ellipse cx="255" cy="175" rx="34" ry="8" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.65" />
+                <ellipse cx="255" cy="175" rx="52" ry="12" fill="none" stroke="#34d399" stroke-width="1" opacity="0.35" />
+                <g class="bob-float">
+                  <line x1="255" y1="138" x2="255" y2="152" stroke="#f8fafc" stroke-width="2" />
+                  <circle cx="255" cy="154" r="3" fill="#f8fafc" />
+                  <path d="M242 163 A13 13 0 0 1 268 163 Z" fill="#f97316" />
+                  <path d="M242 163 A13 13 0 0 0 268 163 Z" fill="#f8fafc" />
+                </g>
+
+                <!-- Phishing Bait Envelope & Hook -->
+                <g transform="translate(226, 214)">
+                  <rect x="0" y="0" width="58" height="38" rx="6" fill="#0b1d2e" stroke="#fb923c" stroke-width="2" />
+                  <polyline points="2,2 29,22 56,2" fill="none" stroke="#fb923c" stroke-width="1.8" />
+                  <text x="29" y="32" text-anchor="middle" fill="#fdba74" font-family="monospace" font-size="8.5" font-weight="bold">FREE OTP!</text>
+                  <!-- Hook -->
+                  <path d="M29 38 L29 74 A12 12 0 0 0 53 74 L53 64" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" />
+                  <polyline points="48,68 53,63 58,68" fill="none" stroke="#f97316" stroke-width="2.2" stroke-linecap="round" />
+                </g>
+
+                <!-- Aurora Shield Net Barrier -->
+                <path d="M372 195 Q 396 265, 372 345" fill="none" stroke="#10b981" stroke-width="3.5" stroke-dasharray="10 6" />
+                <path d="M390 202 Q 412 268, 390 338" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5 7" opacity="0.6" />
+                <g transform="translate(352, 232)">
+                  <path d="M20 4 L36 11 V23 C36 33 29 40 20 44 C11 40 4 33 4 23 V11 L20 4 Z" fill="#062826" stroke="#34d399" stroke-width="2.4" />
+                  <polyline points="13,24 18,29 28,19" fill="none" stroke="#6ee7b7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+
+                <!-- Safe Cyber-Fish -->
+                <g transform="translate(465, 226)">
+                  <path d="M0 14 C12 2, 34 2, 46 14 C34 26, 12 26, 0 14 Z" fill="none" stroke="#2dd4bf" stroke-width="2.2" />
+                  <polygon points="46,14 58,6 58,22" fill="none" stroke="#2dd4bf" stroke-width="2.2" />
+                  <circle cx="12" cy="12" r="2" fill="#2dd4bf" />
+                </g>
+                <g transform="translate(525, 292)">
+                  <path d="M0 12 C10 2, 28 2, 38 12 C28 22, 10 22, 0 12 Z" fill="none" stroke="#34d399" stroke-width="2" />
+                  <polygon points="38,12 48,5 48,19" fill="none" stroke="#34d399" stroke-width="2" />
+                  <circle cx="10" cy="10" r="1.8" fill="#34d399" />
+                </g>
+                <g transform="translate(445, 316)">
+                  <path d="M0 10 C8 1, 24 1, 32 10 C24 19, 8 19, 0 10 Z" fill="none" stroke="#a78bfa" stroke-width="2" />
+                  <polygon points="32,10 40,4 40,16" fill="none" stroke="#a78bfa" stroke-width="2" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- New Dedicated Section: Understanding Artificial Intelligence (What is AI?) -->
+      <section class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-500/20 text-purple-300 border border-purple-400/30 mb-2">
+              AI LITERACY &amp; DEFENSE
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+              What is Artificial Intelligence — and Why Does It Change Phishing?
+            </h2>
+          </div>
+          <button onclick="navigateTo('guide'); switchGuideTab('ai');" class="text-sm font-semibold text-emerald-300 hover:text-emerald-200 underline underline-offset-4 self-start md:self-auto">
+            Explore AI Deep Dive in Guide &rarr;
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-2xl bg-[#051522]/85 border border-white/10 p-5 space-y-2.5">
+            <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-300 flex items-center justify-center font-bold">01</div>
+            <h3 class="text-lg font-bold text-white">What is AI?</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Artificial Intelligence (AI) refers to computer systems trained on massive amounts of data to recognize patterns, generate human-like text, synthesize voices, and create realistic images or video.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-[#051522]/85 border border-white/10 p-5 space-y-2.5">
+            <div class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-300 flex items-center justify-center font-bold">02</div>
+            <h3 class="text-lg font-bold text-white">Smarter Digital Bait</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Attackers once relied on broken grammar and obvious typos. Today, generative AI drafts fluent, context-aware lures, clones familiar voices in seconds, and builds convincing lookalike pages at scale.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-[#051522]/85 border border-white/10 p-5 space-y-2.5">
+            <div class="w-9 h-9 rounded-lg bg-purple-500/15 text-purple-300 flex items-center justify-center font-bold">03</div>
+            <h3 class="text-lg font-bold text-white">Human + AI Verification</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Even when a message sounds natural or familiar, verify requests through a second trusted channel, check exact domains, and use multi-factor authentication (2FA) so AI lures cannot hook your accounts.
+            </p>
+          </div>
+        </div>
+
+        <!-- Topic-Connected Anatomy Strip: Traditional Lures vs. AI-Crafted Lures -->
+        <div class="rounded-2xl bg-[#04111c]/90 border border-white/10 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">
+              LURE EVOLUTION &amp; ANGLING PARALLEL
+            </span>
+            <span class="text-xs font-mono text-emerald-300">
+              Bait &rarr; Hook &rarr; Catch
+            </span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 space-y-1">
+              <div class="font-bold text-amber-300">Traditional Lure</div>
+              <p class="text-slate-300">Mass-sent generic alerts, misspelled brands, and obvious panic templates.</p>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 space-y-1">
+              <div class="font-bold text-purple-300">AI-Crafted Lure</div>
+              <p class="text-slate-300">Cloned voices, tailored context, hyper-realistic sites, and synthetic urgency.</p>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 space-y-1">
+              <div class="font-bold text-emerald-300">Aurora Shield Defense</div>
+              <p class="text-slate-300">Callback checks, exact domain inspection, passkeys/2FA, and calm pause.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Explore the Website Cards -->
+      <section class="space-y-8">
+        <div class="text-center space-y-3">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-wider uppercase text-white">
+            EXPLORE THE WEBSITE
+          </h2>
+          <div class="flex items-center justify-center gap-3">
+            <span class="h-[1px] w-20 bg-gradient-to-r from-transparent to-emerald-400/70"></span>
+            <span class="text-emerald-300 text-sm">&#x1F41F;</span>
+            <span class="h-[1px] w-20 bg-gradient-to-l from-transparent to-cyan-400/70"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- About Card -->
+          <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-300 mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-sky-300 mb-2.5">About</h3>
+              <p class="text-sm text-slate-200/85 leading-relaxed mb-6">
+                Learn the background, the "Fishing vs. Phishing" wordplay, AI awareness goals, and the objectives of this project.
+              </p>
+            </div>
+            <div>
+              <button onclick="navigateTo('about')" class="px-5 py-2.5 rounded-full text-sm font-semibold border border-emerald-400/50 text-emerald-300 hover:bg-emerald-400/15 transition-all">
+                Read More
+              </button>
+            </div>
+          </div>
+
+          <!-- Guide Card -->
+          <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-emerald-300 mb-2.5">Guide</h3>
+              <p class="text-sm text-slate-200/85 leading-relaxed mb-6">
+                Study phishing hooks, what AI is and how AI lures work, common online threats, and digital safety habits.
+              </p>
+            </div>
+            <div>
+              <button onclick="navigateTo('guide')" class="px-5 py-2.5 rounded-full text-sm font-semibold border border-emerald-400/50 text-emerald-300 hover:bg-emerald-400/15 transition-all">
+                Open Guide
+              </button>
+            </div>
+          </div>
+
+          <!-- Community Card -->
+          <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-300 mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-cyan-300 mb-2.5">Community</h3>
+              <p class="text-sm text-slate-200/85 leading-relaxed mb-6">
+                Read and share real experiences so others recognize bait before getting hooked.
+              </p>
+            </div>
+            <div>
+              <button onclick="navigateTo('community')" class="px-5 py-2.5 rounded-full text-sm font-semibold border border-emerald-400/50 text-emerald-300 hover:bg-emerald-400/15 transition-all">
+                Join In
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: ABOUT ==================== -->
+    <section id="view-about" class="page-view hidden space-y-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <h1 class="text-4xl sm:text-5xl font-extrabold text-white">About</h1>
+
+          <div class="space-y-2.5">
+            <h2 class="text-xl font-bold text-emerald-300">Background</h2>
+            <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed">
+              "Fishing or Phishing?: Human Awareness in an Era of Artificial Intelligence" is a cybersecurity awareness project under Information Technology and Artificial Intelligence. The site plays on two words that sound alike: <em class="italic text-cyan-300">fishing</em>, where bait is used to catch a fish, and <em class="italic text-emerald-300">phishing</em>, where fake messages are used to catch a person's personal information.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="text-xl font-bold text-emerald-300">Purpose</h2>
+            <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed">
+              As AI tools make online scams more convincing &mdash; polished emails, cloned voices, and realistic fake websites &mdash; a person is often the last line of defense. This website helps visitors build the habits and knowledge to recognize suspicious messages and protect their personal data.
+            </p>
+          </div>
+
+          <div class="space-y-3 pt-1">
+            <h2 class="text-xl font-bold text-emerald-300">Objectives</h2>
+            <div class="space-y-2.5">
+              <div class="glass-card rounded-2xl px-4 py-3.5 flex items-center gap-3 text-sm sm:text-base text-slate-100">
+                <span class="text-emerald-400 font-bold">&#10003;</span>
+                <span>Explain what phishing is and how it works.</span>
+              </div>
+              <div class="glass-card rounded-2xl px-4 py-3.5 flex items-center gap-3 text-sm sm:text-base text-slate-100">
+                <span class="text-emerald-400 font-bold">&#10003;</span>
+                <span>Show how AI makes scams harder to spot.</span>
+              </div>
+              <div class="glass-card rounded-2xl px-4 py-3.5 flex items-center gap-3 text-sm sm:text-base text-slate-100">
+                <span class="text-emerald-400 font-bold">&#10003;</span>
+                <span>Teach practical habits for staying safe online.</span>
+              </div>
+              <div class="glass-card rounded-2xl px-4 py-3.5 flex items-center gap-3 text-sm sm:text-base text-slate-100">
+                <span class="text-emerald-400 font-bold">&#10003;</span>
+                <span>Give people a place to share their own experiences.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shield & Lock Visual -->
+        <div class="lg:col-span-5 flex justify-center">
+          <svg viewBox="0 0 320 340" class="w-64 sm:w-80 h-auto drop-shadow-[0_0_35px_rgba(16,185,129,0.28)]" role="img" aria-label="Cybersecurity shield with lock and fish emblem">
+            <defs>
+              <linearGradient id="shieldBorder" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#34d399" />
+                <stop offset="50%" stop-color="#22d3ee" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+            </defs>
+            <path d="M160 24 L275 72 V165 C275 242 225 294 160 318 C95 294 45 242 45 165 V72 L160 24 Z" fill="#071e2d" fill-opacity="0.85" stroke="url(#shieldBorder)" stroke-width="7" />
+            <!-- Lock Body -->
+            <path d="M126 142 V116 A34 34 0 0 1 194 116 V142" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round" />
+            <rect x="114" y="142" width="92" height="74" rx="16" fill="#10b981" />
+            <circle cx="160" cy="179" r="9" fill="#071e2d" />
+            <!-- Small Fish Below Lock -->
+            <g transform="translate(136, 236)">
+              <path d="M0 10 C10 1, 26 1, 36 10 C26 19, 10 19, 0 10 Z" fill="#22d3ee" />
+              <polygon points="36,10 46,4 46,16" fill="#22d3ee" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Fishing vs. Phishing Comparison -->
+      <section class="space-y-6">
+        <div class="text-center space-y-2">
+          <h2 class="text-2xl sm:text-4xl font-extrabold uppercase tracking-wide text-white">
+            FISHING VS. PHISHING
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300">
+            Same strategy, different ocean &mdash; how traditional angling compares to cyber deception
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Real Fishing -->
+          <div class="glass-card rounded-3xl p-6 space-y-4 border-t-4 border-t-cyan-400">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-bold text-cyan-300">Real Fishing</h3>
+            </div>
+
+            <div class="space-y-3">
+              <div class="rounded-xl bg-[#051522]/90 border border-white/10 p-3.5 flex items-center justify-between gap-3 text-sm">
+                <span class="font-bold text-cyan-300">1. The Bait</span>
+                <span class="text-slate-200 text-right">Shiny lure or worm on a line</span>
+              </div>
+              <div class="rounded-xl bg-[#051522]/90 border border-white/10 p-3.5 flex items-center justify-between gap-3 text-sm">
+                <span class="font-bold text-cyan-300">2. The Hook</span>
+                <span class="text-slate-200 text-right">Hidden sharp metal barb</span>
+              </div>
+              <div class="rounded-xl bg-[#051522]/90 border border-white/10 p-3.5 flex items-center justify-between gap-3 text-sm">
+                <span class="font-bold text-cyan-300">3. The Catch</span>
+                <span class="text-slate-200 text-right">An unsuspecting fish bites</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Digital Phishing -->
+          <div class="glass-card rounded-3xl p-6 space-y-4 border-t-4 border-t-emerald-400">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-bold text-emerald-300">Digital Phishing</h3>
+            </div>
+
+            <div class="space-y-3">
+              <div class="rounded-xl bg-[#051522]/90 border border-white/10 p-3.5 flex items-center justify-between gap-3 text-sm">
+                <span class="font-bold text-emerald-300">1. The Bait</span>
+                <span class="text-slate-200 text-right">Urgent bank alert, prize, or AI voice note</span>
+              </div>
+              <div class="rounded-xl bg-[#051522]/90 border border-white/10 p-3.5 flex items-center justify-between gap-3 text-sm">
+                <span class="font-bold text-emerald-300">2. The Hook</span>
+                <span class="text-slate-200 text-right">Fake login link or malicious attachment</span>
+              </div>
+              <div class="rounded-xl bg-[#051522]/90 border border-white/10 p-3.5 flex items-center justify-between gap-3 text-sm">
+                <span class="font-bold text-emerald-300">3. The Catch</span>
+                <span class="text-slate-200 text-right">Passwords, OTPs, or banking data stolen</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Mission -->
+      <section class="space-y-5">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-4xl font-extrabold uppercase tracking-wide text-white">OUR MISSION</h2>
+          <div class="w-14 h-1 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 mx-auto mt-2"></div>
+        </div>
+        <div class="glass-card rounded-3xl p-8 sm:p-10 text-center max-w-4xl mx-auto space-y-6">
+          <p class="text-base sm:text-xl text-slate-100 leading-relaxed">
+            Our goal is to empower users to stay informed, stay alert, and stay safe in a world where artificial intelligence is changing how scams are made.
+          </p>
+          <button onclick="navigateTo('guide')" class="px-7 py-3 rounded-full aurora-btn text-sm sm:text-base">
+            Go to the Guide
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 3: INTERACTIVE GUIDE ==================== -->
+    <section id="view-guide" class="page-view hidden space-y-8">
+      <div class="text-center space-y-2">
+        <h1 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-wide text-white">
+          INTERACTIVE GUIDE
+        </h1>
+        <div class="w-14 h-1 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 mx-auto"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Sidebar Tabs -->
+        <aside class="lg:col-span-3 glass-card rounded-3xl p-4 space-y-2">
+          <div class="px-3 py-1.5 text-sm font-bold text-slate-300">Guide</div>
+          <button data-guide="phishing" onclick="switchGuideTab('phishing')" class="guide-tab w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold transition-all">
+            Phishing
+          </button>
+          <button data-guide="ai" onclick="switchGuideTab('ai')" class="guide-tab w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold transition-all">
+            Artificial Intelligence
+          </button>
+          <button data-guide="threats" onclick="switchGuideTab('threats')" class="guide-tab w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold transition-all">
+            Common Threats
+          </button>
+          <button data-guide="safety" onclick="switchGuideTab('safety')" class="guide-tab w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold transition-all">
+            Digital Safety
+          </button>
+        </aside>
+
+        <!-- Right Guide Content Panel -->
+        <div class="lg:col-span-9 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+
+          <!-- Tab 1: Phishing -->
+          <div id="guide-panel-phishing" class="guide-panel space-y-6">
+            <div class="space-y-2">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-cyan-300">What is Phishing?</h2>
+              <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed">
+                Phishing is a trick where an attacker pretends to be someone you trust &mdash; a bank, a school, a delivery company, or a colleague &mdash; to make you hand over passwords, card numbers, OTPs, or other private information.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="text-lg font-bold text-emerald-300">Anatomy of a Fake Email</h3>
+              <div class="rounded-2xl bg-[#051522]/90 border border-white/10 divide-y divide-white/10">
+                <div class="p-4 flex flex-col sm:flex-row sm:items-center gap-2 text-sm">
+                  <span class="font-bold text-amber-400 shrink-0">&#9873; Sender:</span>
+                  <span class="text-slate-200">
+                    <code class="font-mono text-amber-200">support@paypa1-security.com</code>
+                    <em class="text-slate-400 ml-1">(look closely: "1" instead of "l")</em>
+                  </span>
+                </div>
+                <div class="p-4 flex flex-col sm:flex-row sm:items-center gap-2 text-sm">
+                  <span class="font-bold text-amber-400 shrink-0">&#9873; Urgency:</span>
+                  <span class="text-slate-200">"Act now or your account will be closed!"</span>
+                </div>
+                <div class="p-4 flex flex-col sm:flex-row sm:items-center gap-2 text-sm">
+                  <span class="font-bold text-rose-400 shrink-0">&#9873; Link:</span>
+                  <span class="text-slate-200">The text says one thing, but the real address is different.</span>
+                </div>
+                <div class="p-4 flex flex-col sm:flex-row sm:items-center gap-2 text-sm">
+                  <span class="font-bold text-rose-400 shrink-0">&#9873; Request:</span>
+                  <span class="text-slate-200">Asks for a password, OTP, or payment details.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-lg font-bold text-emerald-300">Warning Signs</h3>
+              <ul class="space-y-2 text-sm text-slate-200/90 list-disc list-inside marker:text-cyan-400">
+                <li>Unexpected messages that create fear or pressure.</li>
+                <li>Misspelled sender addresses or lookalike website names.</li>
+                <li>Attachments or links you did not ask for.</li>
+                <li>Offers that sound too good to be true.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tab 2: Artificial Intelligence -->
+          <div id="guide-panel-ai" class="guide-panel hidden space-y-6">
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold uppercase bg-purple-500/20 text-purple-300 border border-purple-400/30">
+                AI &amp; SOCIAL ENGINEERING
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-cyan-300">
+                What is Artificial Intelligence (AI)?
+              </h2>
+              <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed">
+                <strong>Artificial Intelligence (AI)</strong> is a branch of computer science focused on building systems that learn patterns from data and perform tasks that typically require human intelligence &mdash; such as understanding language, generating text, synthesizing speech, and creating images or video.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-[#051522]/90 border border-white/10 p-4 space-y-2">
+                <h3 class="font-bold text-emerald-300">Generative Text &amp; Spear-Phishing</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Large language models can write error-free emails tailored to your role, school, or shopping habits, removing classic grammar clues.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-[#051522]/90 border border-white/10 p-4 space-y-2">
+                <h3 class="font-bold text-purple-300">Voice Cloning &amp; Deepfakes</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  With just a few seconds of audio or video, AI can mimic a friend, manager, or family member pleading for urgent help or an OTP.
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-emerald-500/10 border border-emerald-400/30 p-4 space-y-1.5">
+              <div class="text-sm font-bold text-emerald-300">How to Outsmart AI Lures</div>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                Establish a safe callback rule: if someone calls or messages urgently asking for money or login codes, hang up and dial a known, saved number yourself.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tab 3: Common Threats -->
+          <div id="guide-panel-threats" class="guide-panel hidden space-y-5">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-cyan-300">Common Phishing &amp; Scams Threats</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-[#051522]/90 border border-white/10 p-4 space-y-1.5">
+                <div class="font-bold text-amber-300">Smishing (SMS Scams)</div>
+                <p class="text-xs sm:text-sm text-slate-300">Fake delivery, toll, or bank texts pushing quick mobile clicks to harvest credentials.</p>
+              </div>
+              <div class="rounded-2xl bg-[#051522]/90 border border-white/10 p-4 space-y-1.5">
+                <div class="font-bold text-cyan-300">Typosquatting / Lookalike Domains</div>
+                <p class="text-xs sm:text-sm text-slate-300">Domains swapping letters or numbers (like <code class="font-mono">1</code> for <code class="font-mono">l</code>) to mimic trusted brands.</p>
+              </div>
+              <div class="rounded-2xl bg-[#051522]/90 border border-white/10 p-4 space-y-1.5">
+                <div class="font-bold text-purple-300">Account Takeover &amp; OTP Traps</div>
+                <p class="text-xs sm:text-sm text-slate-300">Tricking users into sharing one-time codes or approving fake login prompts.</p>
+              </div>
+              <div class="rounded-2xl bg-[#051522]/90 border border-white/10 p-4 space-y-1.5">
+                <div class="font-bold text-rose-300">Malicious Attachments &amp; QR Codes</div>
+                <p class="text-xs sm:text-sm text-slate-300">Booby-trapped invoices, scripts, or "quishing" QR codes redirecting to credential harvesters.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Digital Safety -->
+          <div id="guide-panel-safety" class="guide-panel hidden space-y-5">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-cyan-300">Digital Safety Habits (Your Aurora Shield)</h2>
+            <div class="space-y-3">
+              <div class="rounded-2xl bg-[#051522]/90 border border-white/10 p-4">
+                <h3 class="font-bold text-emerald-300 text-sm sm:text-base">1. Turn On Authenticator / Phishing-Resistant 2FA</h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">Protect email, banking, and social accounts with passkeys or authenticator apps rather than SMS alone.</p>
+              </div>
+              <div class="rounded-2xl bg-[#051522]/90 border border-white/10 p-4">
+                <h3 class="font-bold text-emerald-300 text-sm sm:text-base">2. Navigate Directly, Don't Click Panic Links</h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">Open your bookmarked site or official app directly instead of clicking urgent links in messages.</p>
+              </div>
+              <div class="rounded-2xl bg-[#051522]/90 border border-white/10 p-4">
+                <h3 class="font-bold text-emerald-300 text-sm sm:text-base">3. Never Share Passwords or OTPs</h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">Legitimate support teams and banks do not ask you to read out your verification codes.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: COMMUNITY ==================== -->
+    <section id="view-community" class="page-view hidden space-y-8">
+      <div class="space-y-2">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-white">Community</h1>
+        <p class="text-sm sm:text-base text-slate-300">
+          Public opinions, experiences, and discussions about AI and online security.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center gap-2" id="community-filters">
+        <button data-filter="All" onclick="setCommunityFilter('All')" class="comm-filter px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all">All</button>
+        <button data-filter="Phishing Email" onclick="setCommunityFilter('Phishing Email')" class="comm-filter px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all">Phishing Email</button>
+        <button data-filter="Smishing" onclick="setCommunityFilter('Smishing')" class="comm-filter px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all">Smishing</button>
+        <button data-filter="AI Deepfake" onclick="setCommunityFilter('AI Deepfake')" class="comm-filter px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all">AI Deepfake</button>
+        <button data-filter="Account Takeover" onclick="setCommunityFilter('Account Takeover')" class="comm-filter px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all">Account Takeover</button>
+        <button data-filter="Voice Cloning / Vishing" onclick="setCommunityFilter('Voice Cloning / Vishing')" class="comm-filter px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all">Voice Cloning / Vishing</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Feed Column -->
+        <div id="community-feed" class="lg:col-span-7 space-y-4"></div>
+
+        <!-- Share Your Experience Form -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Share Your Experience</h2>
+
+          <form id="community-form" onsubmit="addCommunityPost(event)" class="space-y-4">
+            <div>
+              <label for="comm-name" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">Name</label>
+              <input
+                id="comm-name"
+                type="text"
+                required
+                placeholder="Your name or nickname"
+                class="w-full rounded-xl bg-[#04111d]/90 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400"
+              />
+            </div>
+
+            <div>
+              <label for="comm-category" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">Category</label>
+              <select
+                id="comm-category"
+                class="w-full rounded-xl bg-[#04111d]/90 border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"
+              >
+                <option value="Phishing Email">Phishing Email</option>
+                <option value="Smishing">Smishing</option>
+                <option value="AI Deepfake">AI Deepfake</option>
+                <option value="Account Takeover">Account Takeover</option>
+                <option value="Voice Cloning / Vishing">Voice Cloning / Vishing</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="comm-message" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">Your opinion or experience</label>
+              <textarea
+                id="comm-message"
+                rows="4"
+                required
+                placeholder="What happened? What did you learn?"
+                class="w-full rounded-xl bg-[#04111d]/90 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-2xl aurora-btn text-sm sm:text-base">
+              Post
+            </button>
+
+            <p id="comm-status" class="text-xs text-slate-400 leading-relaxed">
+              Posts appear on this page. Please do not include personal details such as passwords, addresses, or phone numbers.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: CONTACT ==================== -->
+    <section id="view-contact" class="page-view hidden space-y-8">
+      <div class="space-y-2">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-white">Contact &amp; Report</h1>
+        <p class="text-sm sm:text-base text-slate-300 max-w-2xl">
+          Have questions about AI-driven scams, want to submit a suspicious example for education, or collaborate on digital literacy? Reach out below.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Column: Reporting Tips & FAQ -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="glass-card rounded-3xl p-6 space-y-4">
+            <h2 class="text-xl font-bold text-emerald-300">Quick Scam Reporting Tips</h2>
+            <ol class="space-y-3 text-sm text-slate-200/90">
+              <li class="flex gap-2.5">
+                <span class="font-bold text-cyan-300">1.</span>
+                <span><strong>Do not click links or reply</strong> to suspicious messages.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="font-bold text-cyan-300">2.</span>
+                <span><strong>Report inside the app:</strong> Use "Report Phishing" in your email client or forward spam SMS to your carrier's spam reporting channel.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="font-bold text-cyan-300">3.</span>
+                <span><strong>Contact your bank directly</strong> using the official number on the back of your card if you shared any details.</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6 space-y-3">
+            <h2 class="text-xl font-bold text-cyan-300">Frequently Asked Questions</h2>
+
+            <div class="rounded-2xl bg-[#051522]/90 border border-white/10 overflow-hidden">
+              <button onclick="toggleFaq(0)" class="w-full px-4 py-3.5 text-left text-sm font-semibold text-white flex items-center justify-between gap-2">
+                <span>Can I test suspicious emails here safely?</span>
+                <span id="faq-icon-0" class="text-emerald-300 font-bold text-base">+</span>
+              </button>
+              <div id="faq-body-0" class="hidden px-4 pb-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Yes! You can paste sample message text into our AI Message Scanner or practice with the 5 scenarios in Spot the Bait without visiting untrusted links.
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-[#051522]/90 border border-white/10 overflow-hidden">
+              <button onclick="toggleFaq(1)" class="w-full px-4 py-3.5 text-left text-sm font-semibold text-white flex items-center justify-between gap-2">
+                <span>Why is AI making phishing harder to spot?</span>
+                <span id="faq-icon-1" class="text-emerald-300 font-bold text-base">+</span>
+              </button>
+              <div id="faq-body-1" class="hidden px-4 pb-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                AI lowers the effort needed to write convincing messages, personalize lures, and clone voices&mdash;making verification and healthy skepticism more important than ever.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Send a Message Form -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+          <h2 class="text-2xl font-bold text-white">Send a Message</h2>
+
+          <form id="contact-form" onsubmit="submitContactForm(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contact-name" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">Full Name</label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  required
+                  placeholder="Alex Rivera"
+                  class="w-full rounded-xl bg-[#04111d]/90 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400"
+                />
+              </div>
+              <div>
+                <label for="contact-email" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">Email Address</label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  required
+                  placeholder="alex@example.com"
+                  class="w-full rounded-xl bg-[#04111d]/90 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="contact-topic" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">Topic</label>
+              <select
+                id="contact-topic"
+                class="w-full rounded-xl bg-[#04111d]/90 border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"
+              >
+                <option value="Submit a Scam Example">Submit a Scam Example</option>
+                <option value="Question About AI & Phishing">Question About AI &amp; Phishing</option>
+                <option value="Educational Feedback">Educational Feedback</option>
+                <option value="Collaboration">Collaboration</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="contact-message" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">Message</label>
+              <textarea
+                id="contact-message"
+                rows="5"
+                required
+                placeholder="Write your message or describe the scam pattern you encountered..."
+                class="w-full rounded-xl bg-[#04111d]/90 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="px-7 py-3 rounded-2xl aurora-btn text-sm sm:text-base">
+              Send Message
+            </button>
+
+            <div id="contact-feedback" class="hidden rounded-xl px-4 py-3 text-xs sm:text-sm font-medium bg-emerald-500/15 border border-emerald-400/30 text-emerald-200"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== EXACT REQUESTED FOOTER ==================== -->
+  <footer class="border-t border-white/10 bg-[#030e16]/85 backdrop-blur-xl py-8 px-4 sm:px-6 lg:px-8 mt-auto">
+    <div class="max-w-7xl mx-auto text-center space-y-2 text-xs sm:text-sm text-slate-300">
+      <div class="font-display font-bold text-sm sm:text-base text-white">
+        Fishing or Phishing?
+      </div>
+      <div>
+        Human Awareness in an Era of Artificial Intelligence.
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-emerald-300 font-medium">
+        <span>Quick Links:</span>
+        <button onclick="navigateTo('home')" class="hover:underline">Home</button>
+        <span>|</span>
+        <button onclick="navigateTo('about')" class="hover:underline">About</button>
+        <span>|</span>
+        <button onclick="navigateTo('guide')" class="hover:underline">Guide</button>
+        <span>|</span>
+        <button onclick="navigateTo('community')" class="hover:underline">Community</button>
+        <span>|</span>
+        <button onclick="navigateTo('contact')" class="hover:underline">Contact</button>
+      </div>
+      <div>
+        Project Info: CC 100 Final Project &bull; BSCS 1102 &ndash; Group 0009
+      </div>
+      <div>
+        Batangas State University &ndash; Alangilan Campus
+      </div>
+      <div class="text-slate-400 pt-1">
+        &copy; 2026 Fishing or Phishing? | Built by Gamba, Lucero, Magtibay, &amp; Manuel for educational purposes.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== AI MESSAGE SCANNER MODAL ==================== -->
+  <div id="scanner-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="scanner-title">
+    <div class="glass-card rounded-3xl max-w-xl w-full p-6 sm:p-7 space-y-4 relative">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300">&#10024;</span>
+          <h3 id="scanner-title" class="text-xl font-bold text-white">Scan a Message with AI</h3>
+        </div>
+        <button onclick="closeScannerModal()" aria-label="Close AI Scanner" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200">
+          &times;
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-300">
+        Paste a suspicious email, SMS, or prompt below to inspect common phishing hooks, urgency triggers, and AI-lure indicators.
+      </p>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="loadScannerSample('phish')" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-200 border border-amber-400/30 hover:bg-amber-500/25">
+          Load Phishing Example
+        </button>
+        <button type="button" onclick="loadScannerSample('safe')" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-200 border border-emerald-400/30 hover:bg-emerald-500/25">
+          Load Safe Example
+        </button>
+      </div>
+
+      <textarea
+        id="scanner-input"
+        rows="4"
+        placeholder="Paste message text here..."
+        class="w-full rounded-2xl bg-[#04111d] border border-white/15 p-3.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400"
+      ></textarea>
+
+      <div class="flex justify-end gap-2">
+        <button onclick="closeScannerModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-white/10 hover:bg-white/15 text-slate-200">
+          Close
+        </button>
+        <button onclick="runAiMessageScan()" class="px-5 py-2.5 rounded-xl aurora-btn text-sm">
+          Analyze Hook
+        </button>
+      </div>
+
+      <div id="scanner-result" class="hidden rounded-2xl bg-[#051624] border border-white/15 p-4 space-y-2 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING CHAT ASSISTANT ==================== -->
+  <div id="chat-popover" class="hidden fixed bottom-24 right-4 sm:right-6 z-50 w-80 sm:w-96 glass-card rounded-3xl overflow-hidden shadow-2xl">
+    <div class="px-4 py-3.5 bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <div class="text-sm font-bold text-white">Aurora Safety Helper</div>
+        <div class="text-[11px] text-emerald-300">Ask about phishing, AI lures, or OTP safety</div>
+      </div>
+      <button onclick="toggleChatPopover(false)" aria-label="Close chat helper" class="text-slate-300 hover:text-white text-lg leading-none px-1">&times;</button>
+    </div>
+    <div id="chat-messages" class="p-4 h-56 overflow-y-auto space-y-3 text-xs sm:text-sm">
+      <div class="rounded-2xl rounded-tl-sm bg-white/10 p-3 text-slate-100">
+        Hi! I can explain how AI makes phishing lures trickier, how to spot fake links, or what to do if you clicked a suspicious hook.
+      </div>
+    </div>
+    <form onsubmit="sendChatPrompt(event)" class="p-3 border-t border-white/10 flex gap-2">
+      <input
+        id="chat-input"
+        type="text"
+        placeholder="Ask a quick question..."
+        class="flex-1 rounded-xl bg-[#04111d] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400"
+      />
+      <button type="submit" class="px-3.5 py-2 rounded-xl aurora-btn text-xs font-bold">Send</button>
+    </form>
+  </div>
+
+  <button
+    id="floating-chat-btn"
+    onclick="toggleChatPopover()"
+    aria-label="Open Aurora Safety Chat"
+    title="Aurora Safety Chat"
+    class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-400 text-[#04131c] shadow-[0_0_24px_rgba(16,185,129,0.5)] hover:scale-105 active:scale-95 transition-all flex items-center justify-center"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+    </svg>
+  </button>
+
+  <script>
+    // ==================== COSMIC STARS & SHOOTING STARS ====================
+    const starParallaxLayers = [];
+
+    function initCosmicSky() {
+      const starsContainer = document.getElementById('stars-container');
+      const shootingContainer = document.getElementById('shooting-stars-container');
+      if (!starsContainer || !shootingContainer) return;
+
+      starsContainer.innerHTML = '';
+      shootingContainer.innerHTML = '';
+      starParallaxLayers.length = 0;
+
+      const starPalettes = [
+        { bg: '#ffffff', glow: 'rgba(255, 255, 255, 0.9)' },
+        { bg: '#a7f3d0', glow: 'rgba(52, 211, 153, 0.85)' },
+        { bg: '#bae6fd', glow: 'rgba(56, 189, 248, 0.85)' },
+        { bg: '#ddd6fe', glow: 'rgba(167, 139, 250, 0.85)' },
+      ];
+
+      // Multi-depth drifting & twinkling stars across the aurora sky
+      const starCount = 104;
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('span');
+        star.className = 'star-dot';
+        const depth = Math.random();
+        const size = (depth * 2.5 + 1.1).toFixed(1);
+        const speedFactor = (depth * 0.22 + 0.04).toFixed(3);
+        const baseX = (Math.random() * 100).toFixed(2);
+        const baseY = (Math.random() * 100).toFixed(2);
+        const palette = starPalettes[i % starPalettes.length];
+
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${baseX}%`;
+        star.style.top = `${baseY}%`;
+        star.style.background = palette.bg;
+        star.style.boxShadow = `0 0 ${Math.round(6 + depth * 8)}px ${palette.glow}`;
+
+        star.style.setProperty('--min-op', (0.22 + depth * 0.25).toFixed(2));
+        star.style.setProperty('--max-op', (0.72 + depth * 0.28).toFixed(2));
+        star.style.setProperty('--dur', `${(Math.random() * 3.4 + 2.0).toFixed(1)}s`);
+        star.style.setProperty('--delay', `${(Math.random() * 4.5).toFixed(1)}s`);
+
+        star.style.setProperty('--drift-dur', `${(Math.random() * 15 + 12).toFixed(1)}s`);
+        star.style.setProperty('--drift-delay', `${(Math.random() * -12).toFixed(1)}s`);
+        star.style.setProperty('--drift-x-start', `${((Math.random() - 0.5) * 28).toFixed(1)}px`);
+        star.style.setProperty('--drift-y-start', `${((Math.random() - 0.5) * 22).toFixed(1)}px`);
+        star.style.setProperty('--drift-x-mid', `${((Math.random() - 0.5) * 36).toFixed(1)}px`);
+        star.style.setProperty('--drift-y-mid', `${((Math.random() - 0.5) * 28).toFixed(1)}px`);
+        star.style.setProperty('--drift-x-end', `${((Math.random() - 0.5) * 30).toFixed(1)}px`);
+        star.style.setProperty('--drift-y-end', `${((Math.random() - 0.5) * 24).toFixed(1)}px`);
+
+        starsContainer.appendChild(star);
+        starParallaxLayers.push({
+          el: star,
+          speed: parseFloat(speedFactor),
+        });
+      }
+
+      // Shooting stars streaking diagonally downward toward the bottom of the background
+      const shootCount = 9;
+      for (let i = 0; i < shootCount; i++) {
+        const meteor = document.createElement('span');
+        meteor.className = 'shooting-star';
+        meteor.style.left = `${(Math.random() * 76 + 4).toFixed(1)}%`;
+        meteor.style.top = `${(Math.random() * 44 + 2).toFixed(1)}%`;
+        meteor.style.setProperty('--shoot-dur', `${(Math.random() * 2.6 + 4.0).toFixed(1)}s`);
+        meteor.style.setProperty('--shoot-delay', `${(i * 1.1 + Math.random() * 0.7).toFixed(1)}s`);
+        shootingContainer.appendChild(meteor);
+      }
+
+      applyStarScrollParallax(window.scrollY || 0, 0);
+    }
+
+    function applyStarScrollParallax(scrollY, velocity) {
+      const clampedVel = Math.max(-28, Math.min(28, velocity));
+      for (let i = 0; i < starParallaxLayers.length; i++) {
+        const item = starParallaxLayers[i];
+        const yOffset = -(scrollY * item.speed) % 220;
+        const xOffset = clampedVel * item.speed * 1.4;
+        item.el.style.transform = `translate3d(${xOffset.toFixed(1)}px, ${yOffset.toFixed(1)}px, 0)`;
+      }
+    }
+
+    function launchShootingStarAt(clientX, clientY) {
+      const ripple = document.createElement('span');
+      ripple.className = 'star-ripple';
+      ripple.style.left = `${clientX}px`;
+      ripple.style.top = `${clientY}px`;
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 900);
+
+      const meteor = document.createElement('span');
+      meteor.className = 'shooting-star user-launched';
+      meteor.style.left = `${clientX}px`;
+      meteor.style.top = `${clientY}px`;
+      document.body.appendChild(meteor);
+      setTimeout(() => meteor.remove(), 1100);
+    }
+
+    function initSkyInteractions() {
+      document.addEventListener('click', (e) => {
+        const interactiveTarget = e.target.closest('button, a, input, textarea, select, article, form, #scanner-modal, #chat-popover, #floating-chat-btn');
+        if (!interactiveTarget) {
+          launchShootingStarAt(e.clientX, e.clientY);
+        }
+      });
+    }
+
+    // ==================== THEME TOGGLE ====================
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      htmlEl.classList.toggle('dark');
+      const isDark = htmlEl.classList.contains('dark');
+      try {
+        localStorage.setItem('aurora-theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    function applySavedTheme() {
+      try {
+        const saved = localStorage.getItem('aurora-theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    }
+
+    // ==================== NAVIGATION & MOBILE MENU ====================
+    let currentView = 'home';
+    let lastScrollY = window.scrollY || 0;
+    let scrollVelocity = 0;
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      if (!menu) return;
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    function navigateTo(viewName) {
+      currentView = viewName;
+
+      document.querySelectorAll('.page-view').forEach((sec) => {
+        sec.classList.add('hidden');
+      });
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        const isActive = btn.dataset.nav === viewName;
+        btn.className = isActive
+          ? 'nav-link px-4 py-2 rounded-full text-sm font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#04131c] shadow-[0_0_16px_rgba(16,185,129,0.45)] transition-all'
+          : 'nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition-all';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('scroll', () => {
+      const currentY = window.scrollY || 0;
+      const deltaY = currentY - lastScrollY;
+      lastScrollY = currentY;
+      scrollVelocity = deltaY;
+      applyStarScrollParallax(currentY, scrollVelocity);
+    }, { passive: true });
+
+    setInterval(() => {
+      if (Math.abs(scrollVelocity) > 0.2) {
+        scrollVelocity *= 0.72;
+        applyStarScrollParallax(window.scrollY || 0, scrollVelocity);
+      } else if (scrollVelocity !== 0) {
+        scrollVelocity = 0;
+      }
+    }, 90);
+
+    // ==================== SPOT THE BAIT INTERACTIVE DETECTOR ====================
+    const baitSamples = [
+      {
+        channel: 'EMAIL',
+        lureType: 'Lure: Domain Spoof • Urgency',
+        cuePill: '[1] vs [l]',
+        sender: 'From: support@paypa1-security.com',
+        message: '"Your account will be suspended in 24 hours. Click here immediately to verify your password."',
+        isPhishing: true,
+        verdictLabel: 'PHISHING EMAIL',
+        reason: 'Look closely at the domain: "paypa1-security.com" uses the number "1" instead of the letter "l", and uses a 24-hour panic deadline to steal your password.',
+      },
+      {
+        channel: 'SMS / SMISHING',
+        lureType: 'Lure: Fake Delivery Fee • Link',
+        cuePill: 'Unknown Sender + Link',
+        sender: 'From: +63 917 555 0194',
+        message: '"Parcel #PH-88421 could not be delivered due to unpaid customs fee. Pay $1.99 before midnight: http://parcel-track-claim.xyz"',
+        isPhishing: true,
+        verdictLabel: 'SMISHING HOOK',
+        reason: 'Unexpected delivery fee texts from a random mobile number leading to a non-official shortened/lookalike domain are classic smishing hooks.',
+      },
+      {
+        channel: 'EMAIL',
+        lureType: 'Lure: Routine Portal Notice',
+        cuePill: '.edu Domain • No Link Grab',
+        sender: 'From: library@university-portal.edu',
+        message: '"Reminder: Your borrowed textbook \'Introduction to Algorithms\' is due next Tuesday. You can renew it inside the official student portal."',
+        isPhishing: false,
+        verdictLabel: 'SAFE WATERS',
+        reason: 'It uses an institutional domain, has no panic threat or password/OTP demand, and directs you to check inside your normal portal rather than rushing a risky link.',
+      },
+      {
+        channel: 'VOICE / AI LURE',
+        lureType: 'Lure: AI Voice Clone • Bypass Call',
+        cuePill: 'Authority + Gift Card Trap',
+        sender: 'From: Voice Note ("Boss / Manager")',
+        message: '"Hey, I\'m in a back-to-back meeting and can\'t take calls. Please buy 3 gift cards right now and send me the codes &mdash; I\'ll reimburse you today."',
+        isPhishing: true,
+        verdictLabel: 'AI VOICE / AUTHORITY HOOK',
+        reason: 'AI voice clones and urgent "in a meeting, do not call" requests bypass normal verification to push irreversible payments or gift card codes.',
+      },
+      {
+        channel: 'SECURITY ALERT',
+        lureType: 'Lure: Informational Sign-In Notice',
+        cuePill: 'No OTP / Password Ask',
+        sender: 'From: security@aurora-cloud.org',
+        message: '"A new sign-in to your account was blocked. No action is needed if this was you; if not, open your account settings directly to review active sessions."',
+        isPhishing: false,
+        verdictLabel: 'SAFE WATERS',
+        reason: 'Legitimate security notices inform you without demanding your password or OTP over email and encourage opening settings directly.',
+      },
+    ];
+
+    let baitIndex = 0;
+    let baitCorrect = 0;
+    let baitAnswered = 0;
+
+    function renderBaitSample() {
+      const sample = baitSamples[baitIndex];
+      document.getElementById('bait-sample-badge').textContent = `Sample ${baitIndex + 1} of ${baitSamples.length}`;
+      document.getElementById('bait-channel-tag').textContent = sample.channel;
+      document.getElementById('bait-lure-tag').textContent = sample.lureType;
+      document.getElementById('bait-cue-pill').textContent = sample.cuePill;
+      document.getElementById('bait-sender-text').textContent = sample.sender;
+      document.getElementById('bait-message-text').innerHTML = sample.message;
+      document.getElementById('bait-verdict-badge').textContent = sample.verdictLabel;
+      document.getElementById('bait-explanation-text').textContent = sample.reason;
+      document.getElementById('bait-score-text').textContent = `Score: ${baitCorrect}/${baitAnswered}`;
+    // ==================== THEME TOGGLE ====================
+    function syncBodyThemeClass() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.body.classList.toggle('light-mode', !isDark);
+    }
+
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      htmlEl.classList.toggle('dark');
+      syncBodyThemeClass();
+      const isDark = htmlEl.classList.contains('dark');
+      try {
+        localStorage.setItem('aurora-theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    function applySavedTheme() {
+      try {
+        const saved = localStorage.getItem('aurora-theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+      syncBodyThemeClass();
+    }
+
+      const banner = document.getElementById('bait-feedback-banner');
+      banner.classList.add('hidden');
+    }
+
+    function guessBait(choice) {
+      const sample = baitSamples[baitIndex];
+      const userSaidPhishing = choice === 'phishing';
+      const isRight = userSaidPhishing === sample.isPhishing;
+
+      baitAnswered += 1;
+      if (isRight) baitCorrect += 1;
+
+      const banner = document.getElementById('bait-feedback-banner');
+      banner.classList.remove('hidden');
+
+      if (isRight) {
+        banner.className = 'rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium border bg-emerald-500/15 border-emerald-400/40 text-emerald-200';
+        banner.textContent = sample.isPhishing
+          ? 'Sharp catch! You spotted the phishing hook before biting.'
+          : 'Clean waters! You recognized a genuine, low-risk message.';
+      } else {
+        banner.className = 'rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium border bg-amber-500/15 border-amber-400/40 text-amber-200';
+        banner.textContent = sample.isPhishing
+          ? 'Careful &mdash; that one had a hidden hook! Check the sender, urgency, and link details below.'
+          : 'False alarm &mdash; this one is safe! Notice there is no credential grab or panic trap.';
+      }
+
+      document.getElementById('bait-score-text').textContent = `Score: ${baitCorrect}/${baitAnswered}`;
+    }
+
+    function nextBaitSample() {
+      baitIndex = (baitIndex + 1) % baitSamples.length;
+      renderBaitSample();
+    }
+
+    // ==================== INTERACTIVE GUIDE TABS ====================
+    function switchGuideTab(tabKey) {
+      document.querySelectorAll('.guide-tab').forEach((btn) => {
+        const active = btn.dataset.guide === tabKey;
+        btn.className = active
+          ? 'guide-tab w-full text-left px-4 py-3 rounded-2xl text-sm font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#04131c] shadow-md transition-all'
+          : 'guide-tab w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold text-slate-200 hover:bg-white/10 transition-all';
+      });
+
+      document.querySelectorAll('.guide-panel').forEach((panel) => {
+        panel.classList.add('hidden');
+      });
+      const targetPanel = document.getElementById(`guide-panel-${tabKey}`);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+    }
+
+    // ==================== COMMUNITY FEED & POSTING ====================
+    let communityPosts = [
+      {
+        id: 1,
+        name: 'Mika',
+        time: 'Posted 2 days ago',
+        category: 'Smishing',
+        text: 'I got a text saying my parcel was held. The link looked right, but the sender number was from a random mobile. I deleted it and checked the courier\'s app instead.',
+        helpful: 15,
+        voted: false,
+      },
+      {
+        id: 2,
+        name: 'David',
+        time: 'Posted 4 days ago',
+        category: 'Phishing Email',
+        text: 'An email said my account had a sign-in from another country. The sender\'s address had a tiny typo in the domain. Good thing I looked before clicking.',
+        helpful: 20,
+        voted: false,
+      },
+      {
+        id: 3,
+        name: 'Ana',
+        time: 'Posted 1 week ago',
+        category: 'AI Deepfake',
+        text: 'I saw a very realistic video of a celebrity promoting a giveaway. Later I learned it was AI-generated. Now I always check the official page first.',
+        helpful: 27,
+        voted: false,
+      },
+      {
+        id: 4,
+        name: 'Rico',
+        time: 'Posted 2 weeks ago',
+        category: 'Account Takeover',
+        text: 'My classmate\'s account messaged me asking for a quick payment. It was hacked. Always confirm with a call before sending anything.',
+        helpful: 22,
+        voted: false,
+      },
+    ];
+
+    let activeCommunityFilter = 'All';
+
+    function setCommunityFilter(filter) {
+      activeCommunityFilter = filter;
+      document.querySelectorAll('.comm-filter').forEach((btn) => {
+        const isSel = btn.dataset.filter === filter;
+        btn.className = isSel
+          ? 'comm-filter px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#04131c] transition-all'
+          : 'comm-filter px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/15 text-slate-200 border border-white/10 transition-all';
+      });
+      renderCommunityPosts();
+    }
+
+    function renderCommunityPosts() {
+      const feed = document.getElementById('community-feed');
+      if (!feed) return;
+
+      const filtered = activeCommunityFilter === 'All'
+        ? communityPosts
+        : communityPosts.filter((p) => p.category === activeCommunityFilter);
+
+      if (filtered.length === 0) {
+        feed.innerHTML = '<div class="glass-card rounded-3xl p-6 text-sm text-slate-300">No stories in this category yet. Share yours on the right!</div>';
+        return;
+      }
+
+      feed.innerHTML = filtered.map((post) => {
+        const initial = (post.name.trim()[0] || 'U').toUpperCase();
+        return `
+          <article class="glass-card rounded-3xl p-5 sm:p-6 space-y-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-400 text-[#04131c] font-bold flex items-center justify-center shrink-0">
+                  ${escapeHtml(initial)}
+                </div>
+                <div>
+                  <div class="font-bold text-white text-sm sm:text-base">${escapeHtml(post.name)}</div>
+                  <div class="text-xs text-slate-400">${escapeHtml(post.time)}</div>
+                </div>
+              </div>
+              <button
+                onclick="toggleHelpful(${post.id})"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all shrink-0 ${
+                  post.voted
+                    ? 'bg-emerald-400/20 border-emerald-400 text-emerald-200'
+                    : 'bg-white/5 hover:bg-white/10 border-white/15 text-slate-200'
+                }"
+              >
+                &#9650; Helpful (${post.helpful})
+              </button>
+            </div>
+
+            <p class="text-sm text-slate-200/90 leading-relaxed">
+              ${escapeHtml(post.text)}
+            </p>
+
+            <div>
+              <span class="inline-block px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
+                ${escapeHtml(post.category)}
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleHelpful(id) {
+      communityPosts = communityPosts.map((p) => {
+        if (p.id !== id) return p;
+        const nextVoted = !p.voted;
+        return {
+          ...p,
+          voted: nextVoted,
+          helpful: nextVoted ? p.helpful + 1 : Math.max(0, p.helpful - 1),
+        };
+      });
+      renderCommunityPosts();
+    }
+
+    function addCommunityPost(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('comm-name');
+      const catInput = document.getElementById('comm-category');
+      const msgInput = document.getElementById('comm-message');
+      const statusEl = document.getElementById('comm-status');
+
+      const name = nameInput.value.trim();
+      const category = catInput.value;
+      const text = msgInput.value.trim();
+      if (!name || !text) return;
+
+      communityPosts.unshift({
+        id: Date.now(),
+        name,
+        time: 'Posted just now',
+        category,
+        text,
+        helpful: 1,
+        voted: true,
+      });
+
+      nameInput.value = '';
+      msgInput.value = '';
+      setCommunityFilter('All');
+      statusEl.textContent = 'Your experience was posted to the community feed!';
+      statusEl.className = 'text-xs text-emerald-300 font-medium';
+    }
+
+    // ==================== CONTACT & FAQ ====================
+    function toggleFaq(index) {
+      const body = document.getElementById(`faq-body-${index}`);
+      const icon = document.getElementById(`faq-icon-${index}`);
+      if (!body || !icon) return;
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    function submitContactForm(event) {
+      event.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const topic = document.getElementById('contact-topic').value;
+      const feedback = document.getElementById('contact-feedback');
+
+      feedback.classList.remove('hidden');
+      feedback.textContent = `Thank you, ${name}! Your "${topic}" message has been recorded for educational review.`;
+      document.getElementById('contact-form').reset();
+    }
+
+    // ==================== AI MESSAGE SCANNER MODAL ====================
+    function openScannerModal() {
+      const modal = document.getElementById('scanner-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeScannerModal() {
+      const modal = document.getElementById('scanner-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function loadScannerSample(type) {
+      const input = document.getElementById('scanner-input');
+      if (type === 'phish') {
+        input.value = 'URGENT: Your account will be suspended in 24 hours! Verify your password and OTP immediately at http://secure-login-verify1.example';
+      } else {
+        input.value = 'Hi! Our study group meeting is moved to Thursday at 4 PM in the library. Let me know if you can make it.';
+      }
+    }
+
+    function runAiMessageScan() {
+      const text = document.getElementById('scanner-input').value.trim();
+      const resultBox = document.getElementById('scanner-result');
+      resultBox.classList.remove('hidden');
+
+      if (!text) {
+        resultBox.innerHTML = '<span class="text-amber-300 font-semibold">Please paste a message first so we can inspect its patterns.</span>';
+        return;
+      }
+
+      const lower = text.toLowerCase();
+      const flags = [];
+      let riskScore = 0;
+
+      if (/urgent|24 hours|immediately|suspended|final notice|act now|locked/.test(lower)) {
+        flags.push('High-urgency / panic deadline language used to rush your decision.');
+        riskScore += 35;
+      }
+      if (/password|otp|one-time|pin|cvv|card number|bank account|gift card/.test(lower)) {
+        flags.push('Requests sensitive credentials, OTPs, or payment/gift card details.');
+        riskScore += 40;
+      }
+      if (/http:\/\/|bit\.ly|tinyurl|verify|login|click here|track/.test(lower)) {
+        flags.push('Contains a link or action prompt &mdash; verify the exact domain before opening.');
+        riskScore += 20;
+      }
+      if (/voice note|meeting|boss|ceo|giveaway|prize/.test(lower)) {
+        flags.push('Uses authority, social pressure, or reward bait often amplified by AI lures.');
+        riskScore += 15;
+      }
+
+      riskScore = Math.min(98, riskScore);
+
+      if (riskScore >= 40) {
+        resultBox.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-amber-300">High Hook Risk (${riskScore}/100)</span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-200">CAUTION</span>
+          </div>
+          <ul class="list-disc list-inside text-slate-200 space-y-1 pt-1">
+            ${flags.map((f) => `<li>${f}</li>`).join('')}
+          </ul>
+        `;
+      } else if (flags.length > 0) {
+        resultBox.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-cyan-300">Moderate Attention Needed (${riskScore}/100)</span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-cyan-500/20 text-cyan-200">VERIFY</span>
+          </div>
+          <ul class="list-disc list-inside text-slate-200 space-y-1 pt-1">
+            ${flags.map((f) => `<li>${f}</li>`).join('')}
+          </ul>
+        `;
+      } else {
+        resultBox.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-emerald-300">Low Hook Indicators (12/100)</span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/20 text-emerald-200">CALM WATERS</span>
+          </div>
+          <p class="text-slate-200 pt-1">
+            No obvious urgency threats, OTP demands, or suspicious links detected &mdash; still confirm the sender if anything feels unexpected.
+          </p>
+        `;
+      }
+    }
+
+    // ==================== FLOATING CHAT ASSISTANT ====================
+    function toggleChatPopover(forceState) {
+      const pop = document.getElementById('chat-popover');
+      if (!pop) return;
+      if (typeof forceState === 'boolean') {
+        pop.classList.toggle('hidden', !forceState);
+      } else {
+        pop.classList.toggle('hidden');
+      }
+    }
+
+    function sendChatPrompt(event) {
+      event.preventDefault();
+      const input = document.getElementById('chat-input');
+      const box = document.getElementById('chat-messages');
+      const q = input.value.trim();
+      if (!q) return;
+
+      box.innerHTML += `
+        <div class="rounded-2xl rounded-tr-sm bg-emerald-500/20 border border-emerald-400/30 p-2.5 text-white ml-8">
+          ${escapeHtml(q)}
+        </div>
+      `;
+
+      const lower = q.toLowerCase();
+      let reply = 'Tip: Pause before clicking urgent links, check exact sender domains, and never share OTPs or passwords.';
+      if (lower.includes('ai') || lower.includes('deepfake') || lower.includes('voice')) {
+        reply = 'AI lets attackers write fluent lures and clone voices. Always verify urgent money or code requests through a separate, trusted call or app.';
+      } else if (lower.includes('otp') || lower.includes('password') || lower.includes('clicked')) {
+        reply = 'If you entered a password or OTP on a suspicious page, change your password right away, enable 2FA, and contact the official provider.';
+      } else if (lower.includes('fishing') || lower.includes('phishing')) {
+        reply = 'Real fishing uses bait to catch fish; phishing uses digital bait (fake alerts or AI lures) to catch personal data.';
+      }
+
+      box.innerHTML += `
+        <div class="rounded-2xl rounded-tl-sm bg-white/10 p-2.5 text-slate-100 mr-6">
+          ${escapeHtml(reply)}
+        </div>
+      `;
+
+      input.value = '';
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==================== INITIALIZE ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      applySavedTheme();
+      initCosmicSky();
+      initSkyInteractions();
+      navigateTo('home');
+      renderBaitSample();
+      switchGuideTab('phishing');
+      setCommunityFilter('All');
+      lastScrollY = window.scrollY;
+    });
+  </script>
+</body>
+</html>
